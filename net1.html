@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Wahyu</title>
+    <style>
+        :root {
+            --primary-color: #e24aaf;
+            --secondary-color: #3da145;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 4px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url('duduk2.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        /* ===== PENDIDIKAN ===== */
+        .education-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .education-box {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.3s;
+            max-width: 480px;
+        }
+
+        .education-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .education-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .education-content p {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .education-year {
+            display: inline-block;
+            background: var(--bg-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .education-content ul {
+            margin: 10px 0 0 20px;
+            color: #555;
+        }
+
+        /* ===== KEAHLIAN ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* ===== PEMETAAN ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        /* ===== KONTAK ===== */
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+        }
+
+        .btn-email {
+            background: #0078d4;
+        }
+
+        .btn-linkedin {
+            background: #0077b5;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .footer-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .developer {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--secondary-color);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                text-align: center;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .header-inner {
+                justify-content: space-between;
+            }
+
+            .education-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .education-box {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn-contact {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .container {
+                padding: 40px 15px;
+            }
+
+            .education-box {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .education-logo {
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <nav class="menu">
+                <a href="#about">Tentang</a>
+                <a href="#keahlian">Keahlian</a>
+                <a href="#riwayat">Pendidikan</a>
+                <a href="#pemetaan">Hasil Kerja</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>WAHYU</h1>
+        <p>Fresh Graduate Fisika | GIS (Geographic Information System) • Administrasi & Analisis Data • IT Support</p>
+    </section>
+
+    <div class="container" id="about">
+        <h2>Tentang Saya</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p>
+                Saya merupakan lulusan Sarjana Sains (S1) Fisika dari Universitas Mulawarman.
+                Memiliki ketertarikan dan kompetensi pada bidang Sistem Informasi Geografis (GIS),
+                khususnya pemetaan dan analisis data.
+            </p>
+            <p>
+                Selain itu, saya juga memiliki kemampuan dalam pekerjaan administrasi, pengelolaan data, 
+                pencatatan keuangan dasar, serta dukungan teknis di bidang IT (IT Support).
+            </p>
+            <p>
+                Saya siap berkontribusi secara profesional dalam bidang pemetaan, analisis data,
+                administrasi, pemasaran, keuangan, maupun IT Support, baik secara individu maupun dalam tim,
+                serta terbuka untuk terus belajar dan mengembangkan kemampuan sesuai kebutuhan perusahaan.
+            </p>
+        </div>
+    </div>
+
+    <div class="container" id="riwayat">
+        <h2>Pendidikan</h2>
+        <div class="education-container">
+            <!-- KOTAK KIRI: UNIVERSITAS -->
+            <div class="education-box">
+                <img src="unmul.png" alt="Universitas Mulawarman" class="education-logo">
+                <div class="education-content">
+                    <h3>Universitas Mulawarman</h3>
+                    <span class="education-year">Lulusan 2025</span>
+                    <p><strong>Sarjana Sains (Fisika)</strong></p>
+                    <p>IPK: 3.02 / 4.00</p>
+                    <ul>
+                        <li>Fokus pada pemetaan dan analisis data</li>
+                        <li>Proyek lapangan sistem informasi geografis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- KOTAK KANAN: SMA -->
+            <div class="education-box">
+                <img src="sma12rbg.png" alt="SMA Negeri 12 Samarinda" class="education-logo">
+                <div class="education-content">
+                    <h3>SMA Negeri 12 Samarinda</h3>
+                    <span class="education-year">2017 – 2020</span>
+                    <p><strong>Jurusan IPA</strong></p>
+                    <ul>
+                        <li>Fokus Matematika & Fisika</li>
+                        <li>Aktif dalam kegiatan eksperimen sains</li>
+                        <li>Pengembangan kemampuan analitis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="keahlian">
+        <h2>Keahlian Utama</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>📍 Pemetaan & Survey</h3>
+                <p>Pengukuran lapangan, pengolahan data GPS, serta pembuatan peta tematik dan topografi menggunakan software pemetaan.</p>
+            </div>
+            <div class="skill-card">
+                <h3>📊 Administrasi & Akuntansi</h3>
+                <p>Pembukuan dasar, laporan keuangan, dan pengelolaan dokumen administrasi secara sistematis.</p>
+            </div>
+            <div class="skill-card">
+                <h3>📈 Analisis Data</h3>
+                <p>Mengolah, menganalisis, dan menyajikan data menjadi informasi yang mendukung pengambilan keputusan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="pemetaan">
+        <h2>Hasil Kerja Pemetaan</h2>
+        <p style="text-align:center; max-width:700px; margin:0 auto 30px;">
+            Berikut beberapa contoh hasil pemetaan yang pernah saya kerjakan sebagai bagian dari kegiatan akademik dan proyek lapangan.
+        </p>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="peta tuplah.jpg" alt="Peta Topografi">
+                <h3>Peta Topografi Area Proyek</h3>
+                <p>Peta kontur dan elevasi lahan untuk analisis kondisi permukaan dan perencanaan teknis.</p>
+            </div>
+            <div class="project-card">
+                <img src="tuplah2.jpg" alt="Pemetaan Lahan">
+                <h3>Pemetaan Lahan & Batas Wilayah</h3>
+                <p>Visualisasi batas lahan dan penggunaan wilayah berbasis data lapangan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <h2>Kontak</h2>
+        <p style="text-align:center; max-width:700px; margin:0 auto 20px;">
+            Terbuka untuk peluang kerja dan proyek kolaborasi.
+        </p>
+        
+        <div class="contact-buttons">
+            <a href="https://wa.me/6283140590880" target="_blank" class="btn-contact btn-whatsapp">💬 WhatsApp</a>
+            <a href="mailto:wahyudijwps017@gmail.com" target="_blank" class="btn-contact btn-email">📧 Email</a>
+            <a href="https://www.linkedin.com/in/username-anda" target="_blank" class="btn-contact btn-linkedin">🔗 LinkedIn</a>
+        </div>
+        
+        <div class="contact-info">
+            <p>📞 <strong>Telepon:</strong> +62 831-4059-0880</p>
+            <p>📍 <strong>Lokasi:</strong> Samarinda, Kalimantan Timur</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            © 2025
+            <span class="footer-name">Wahyu</span> –
+            <span class="footer-portfolio">Portofolio Pribadi</span>
+        </p>
+        <span class="developer">💡 Develope by <span class="footer-name">Wahyu</span></span>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.menu').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.menu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
